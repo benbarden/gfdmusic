@@ -14,6 +14,7 @@ class SetTrackHighlights extends Command
 
     protected $description = 'Marks standout tracks and hidden gems. The lists here are complete: any other track is unmarked.';
 
+    // The Spotify playlists on the All tracks page are edited by hand, so update those too.
     // Highlight => [artist URL => track URLs]
     private const HIGHLIGHTS = [
         Track::HIGHLIGHT_STANDOUT => [
@@ -24,6 +25,7 @@ class SetTrackHighlights extends Command
             'gfd' => [
                 'departure',
                 'retro-nights',
+                'chasing-comets',
                 'watching-the-stars-go-by',
                 'uncharted-territories',
                 'mash',
@@ -48,6 +50,7 @@ class SetTrackHighlights extends Command
                 'darkside',
                 'eurodance',
                 'clouds',
+                'coral-reef',
                 'check-it',
                 'beyond-the-sky',
                 'aquatrance',

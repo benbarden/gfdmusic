@@ -23,8 +23,10 @@
 
     {% if Show == 'standouts' %}
         <p>Not sure where to start? Try one of these.</p>
+        {% include 'components/gfd/spotify-playlist.twig' with {'Name': 'GFD Standouts', 'PlaylistId': '147PtmhW5lncHqEQzOa0W6'} %}
     {% elseif Show == 'hidden-gems' %}
         <p>Good tracks you may have missed.</p>
+        {% include 'components/gfd/spotify-playlist.twig' with {'Name': 'GFD Hidden gems', 'PlaylistId': '0HbNxfbOnYwQ3iUpbHFqLb'} %}
     {% endif %}
 
     <div>
