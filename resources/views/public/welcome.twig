@@ -4,66 +4,44 @@
 
 {% endblock layout_header_custom %}
 
-{% block layout_featured %}
-    <div class="row mb-2">
-        <div class="col-md-6">
-            <div class="row g-0 border rounded overflow-hidden flex-md-row mb-4 shadow-sm h-md-250 position-relative">
-                {% include 'components/gfd/release-box.twig' with {'Release': LatestNotAlbum, 'HeaderDesc': 'Recent release', 'HeaderStyle': 'text-success'} %}
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="row g-0 border rounded overflow-hidden flex-md-row mb-4 shadow-sm h-md-250 position-relative">
-                {% include 'components/gfd/release-box.twig' with {'Release': LatestAlbum, 'HeaderDesc': 'Latest album', 'HeaderStyle': 'text-primary'} %}
-            </div>
+{% block layout_welcome %}
+    <div class="p-4 p-md-5 mb-4 gfd-bg-welcome">
+        <div class="gfd-welcome-text col-md-8">
+            <h1>GFD Music</h1>
+            <p>The home of Ben Barden's music, released under three artist names.</p>
+            <ul class="list-unstyled">
+                <li class="mb-1">
+                    <a href="{{ route('artist-profile.show', {'artistUrl': 'castles-of-the-underground'}) }}" class="fw-bold">Castles of the Underground</a>
+                    - dance and trance
+                </li>
+                <li class="mb-1">
+                    <a href="{{ route('artist-profile.show', {'artistUrl': 'gfd'}) }}" class="fw-bold">GFD</a>
+                    - catchy, upbeat, funky music
+                </li>
+                <li class="mb-1">
+                    <a href="{{ route('artist-profile.show', {'artistUrl': 'roads-to-atlantis'}) }}" class="fw-bold">Roads to Atlantis</a>
+                    - experimental and videogame-style music
+                </li>
+            </ul>
+            <p class="mb-0"><a href="{{ route('about') }}">More about the artists</a></p>
         </div>
     </div>
-{% endblock layout_featured %}
+{% endblock layout_welcome %}
 
 {% block page_body %}
 
-    <h3 class="pb-4 mb-4 border-bottom">
-        More releases...
-    </h3>
+    <h2 class="h3 pb-4 mb-4 border-bottom">
+        Latest releases
+    </h2>
 
-    {% for item in LatestNotAlbumSkipFirst %}
-        <div class="row">
-            <div class="col">
-                <div class="row g-0 border rounded overflow-hidden flex-md-row mb-4 shadow-sm h-md-250 position-relative">
-                    {% include 'components/gfd/release-box.twig' with {'Release': item, 'HeaderDesc': 'Recent release', 'HeaderStyle': 'text-success'} %}
-                </div>
-            </div>
+    {% for item in LatestReleases %}
+        <div class="row g-0 border rounded overflow-hidden flex-nowrap mb-4 shadow-sm position-relative">
+            {% include 'components/gfd/release-box.twig' with {'Release': item} %}
         </div>
     {% endfor %}
 
-    {#
-    <article class="blog-post">
-        <h2 class="blog-post-title">Alive</h2>
-        <p class="blog-post-meta">Aug 9, 2024</p>
-        <p>
-            Funky vibes.
-        </p>
-    </article>
-
-    <article class="blog-post">
-        <h2 class="blog-post-title">Take it Slow</h2>
-        <p class="blog-post-meta">Jun 7, 2024</p>
-        <p>
-            Funky vibes.
-        </p>
-    </article>
-
-    <article class="blog-post">
-        <h2 class="blog-post-title">I Just Wanna Be With You</h2>
-        <p class="blog-post-meta">May 10, 2024</p>
-        <p>
-            Funky vibes.
-        </p>
-    </article>
-
-    <nav class="blog-pagination" aria-label="Pagination">
-        <a class="btn btn-outline-primary" href="#">Older</a>
-        <a class="btn btn-outline-secondary disabled" href="#" tabindex="-1" aria-disabled="true">Newer</a>
-    </nav>
-    #}
+    <p>
+        <a href="{{ route('catalogue.releases') }}" class="btn btn-outline-primary">See all releases</a>
+    </p>
 
 {% endblock page_body %}

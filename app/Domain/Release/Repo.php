@@ -17,18 +17,8 @@ class Repo
         return Release::orderBy('release_date', 'desc')->get();
     }
 
-    public function latestNotAlbum()
+    public function latest($limit)
     {
-        return Release::whereNotIn('type', [Release::TYPE_ALBUM])->orderBy('release_date', 'desc')->first();
-    }
-
-    public function latestAlbum()
-    {
-        return Release::where('type', Release::TYPE_ALBUM)->orderBy('release_date', 'desc')->first();
-    }
-
-    public function latestNotAlbumSkip($skipHowMany)
-    {
-        return Release::whereNotIn('type', [Release::TYPE_ALBUM])->orderBy('release_date', 'desc')->offset($skipHowMany)->limit(5)->get();
+        return Release::with('artist')->orderBy('release_date', 'desc')->limit($limit)->get();
     }
 }

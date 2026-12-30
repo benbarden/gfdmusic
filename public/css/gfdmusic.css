@@ -37,6 +37,26 @@ body, footer, .navbar {
     text-transform: uppercase;
 }
 
+/* Release list */
+
+.gfd-release-artwork {
+    height: 120px;
+    width: 120px;
+}
+
+@media (min-width: 992px) {
+    .gfd-release-artwork {
+        height: 180px;
+        width: 180px;
+    }
+}
+
+/* Keeps the artist link clickable above the box's stretched "More details" link */
+.gfd-release-artist {
+    position: relative;
+    z-index: 2;
+}
+
 /* Older styles */
 
 .alert .alert-fa {

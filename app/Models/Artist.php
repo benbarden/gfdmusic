@@ -27,6 +27,6 @@ class Artist extends Model
 
     public function releases(): HasMany
     {
-        return $this->hasMany(Release::class, 'artist_id', 'id');
+        return $this->hasMany(Release::class, 'artist_id', 'id')->orderBy('release_date', 'desc');
     }
 }

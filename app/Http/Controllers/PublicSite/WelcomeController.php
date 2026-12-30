@@ -19,14 +19,8 @@ class WelcomeController extends Controller
 
     public function show()
     {
-        $latestNotAlbum = $this->repoRelease->latestNotAlbum();
-        $latestAlbum = $this->repoRelease->latestAlbum();
-        $latestNotAlbumSkipFirst = $this->repoRelease->latestNotAlbumSkip(1);
-
         $bindings = [];
-        $bindings['LatestNotAlbum'] = $latestNotAlbum;
-        $bindings['LatestAlbum'] = $latestAlbum;
-        $bindings['LatestNotAlbumSkipFirst'] = $latestNotAlbumSkipFirst;
+        $bindings['LatestReleases'] = $this->repoRelease->latest(10);
 
         return view('public.welcome', $bindings);
     }

@@ -60,7 +60,7 @@
         </div>
         <div class="col">
             {% if Release.artwork_local_url %}
-                <img src="{{ Release.artwork_local_url }}" class="bd-placeholder-img" width="250" height="250" alt="Cover artwork for {{ Release.name }}">
+                <img src="{{ Release.artwork_local_url }}" class="img-fluid" width="250" height="250" alt="Cover artwork for {{ Release.name }}">
             {% endif %}
         </div>
     </div>
@@ -114,9 +114,12 @@
     {% endif %}
 
     {% if Release.store_soundcloud_link %}
-        {# curl "https://soundcloud.com/oembed" -d 'format=json' -d 'url=https://soundcloud.com/gfdmusic/epic-journey' #}
+        {# The player accepts the normal page link, so there's no need to look up SoundCloud's own ID. #}
+        <h2>SoundCloud</h2>
+        <iframe title="SoundCloud player for {{ Release.name }}" width="100%" height="450" frameborder="no" scrolling="no" loading="lazy" allow="autoplay; encrypted-media"
+                src="https://w.soundcloud.com/player/?url={{ Release.store_soundcloud_link|url_encode }}&amp;show_artwork=true"></iframe>
         <p>
-            <a href="{{ Release.store_soundcloud_link }}">Soundcloud</a>
+            <a href="{{ Release.store_soundcloud_link }}">Open in SoundCloud</a>
         </p>
     {% endif %}
 
