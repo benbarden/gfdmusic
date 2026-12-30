@@ -1,7 +1,12 @@
-<nav class="border rounded p-3 mb-4" aria-label="Previous and next tracks">
+<nav class="border rounded p-3 mb-3" aria-label="{{ Label }}">
     <div class="mb-2">
-        Track {{ Navigation.Number }} of {{ Navigation.Total }} on
-        <a href="{{ route('release.show', {'artistUrl': Navigation.Release.artist.url, 'releaseUrl': Navigation.Release.url}) }}" class="fw-bold">{{ Navigation.Release.name }}</a>
+        {% if Release %}
+            Track {{ Navigation.Number }} of {{ Navigation.Total }} on
+            <a href="{{ route('release.show', {'artistUrl': Release.artist.url, 'releaseUrl': Release.url}) }}" class="fw-bold">{{ Release.name }}</a>
+        {% else %}
+            Track {{ Navigation.Number }} of {{ Navigation.Total }} by
+            <a href="{{ route('artist-profile.show', {'artistUrl': Artist.url}) }}" class="fw-bold">{{ Artist.name }}</a>
+        {% endif %}
     </div>
     <div class="d-flex justify-content-between">
         <div class="pe-2">

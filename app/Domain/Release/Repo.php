@@ -14,7 +14,7 @@ class Repo
 
     public function releaseList()
     {
-        return Release::orderBy('release_date', 'desc')->get();
+        return Release::with('artist')->orderBy('release_date', 'desc')->get();
     }
 
     public function latest($limit)

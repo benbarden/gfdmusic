@@ -60,14 +60,14 @@
     </div>
 
     {% if Track.blurb %}
-        <p>
-            {{ Track.blurb }}
-        </p>
+        {% include 'components/gfd/description.twig' with {'Text': Track.blurb} %}
     {% endif %}
 
-    {% if Navigation %}
-        {% include 'components/gfd/track-navigation.twig' %}
+    {% if ReleaseNavigation %}
+        {% include 'components/gfd/track-navigation.twig' with {'Navigation': ReleaseNavigation, 'Release': NavigationRelease, 'Label': 'Tracks on this release'} %}
     {% endif %}
+
+    {% include 'components/gfd/track-navigation.twig' with {'Navigation': ArtistNavigation, 'Release': null, 'Artist': Track.artist, 'Label': 'All tracks by this artist'} %}
 
     {% if SpotifyTrackId %}
         <h2>Spotify</h2>

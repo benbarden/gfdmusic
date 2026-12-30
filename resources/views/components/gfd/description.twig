@@ -1,0 +1,4 @@
+{# A blank line starts a new paragraph #}
+{% for paragraph in Text|split("\n\n") %}
+    <p>{{ paragraph|trim|nl2br }}</p>
+{% endfor %}

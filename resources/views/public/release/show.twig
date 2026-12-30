@@ -66,9 +66,7 @@
     </div>
 
     {% if Release.blurb %}
-        <p>
-            {{ Release.blurb }}
-        </p>
+        {% include 'components/gfd/description.twig' with {'Text': Release.blurb} %}
     {% endif %}
 
     <h3>Tracks</h3>

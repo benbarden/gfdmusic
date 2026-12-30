@@ -19,6 +19,8 @@
     Releases
 </h3>
 
-{% include 'components/gfd/release-table.twig' with {'Releases': Releases} %}
+{% include 'components/gfd/filter-tabs.twig' %}
+
+{% include 'components/gfd/release-grid.twig' with {'ShowArtist': true} %}
 
 {% endblock page_body %}

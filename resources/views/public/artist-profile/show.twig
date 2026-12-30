@@ -46,6 +46,6 @@
     {% include 'components/gfd/filter-tabs.twig' %}
 {% endif %}
 
-{% include 'components/gfd/release-grid.twig' %}
+{% include 'components/gfd/release-grid.twig' with {'ShowArtist': false} %}
 
 {% endblock page_body %}

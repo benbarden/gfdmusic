@@ -12,6 +12,7 @@ use App\Domain\Stores\Spotify;
 use App\Models\Track;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 
 class TrackController extends Controller
 {
@@ -39,21 +40,23 @@ class TrackController extends Controller
         $bindings = [];
         $bindings['Track'] = $track;
         $bindings['SpotifyTrackId'] = $trackId;
-        $bindings['Navigation'] = $this->buildNavigation($track);
+        $bindings['ArtistNavigation'] = $this->buildNavigation($track, $this->repoTrack->byArtist($artist));
+
+        $release = $track->navigationRelease();
+        if ($release) {
+            $releaseTracks = $release->releaseTracks()->with('track.artist')->orderBy('release_order')->get()->pluck('track');
+            $bindings['NavigationRelease'] = $release;
+            $bindings['ReleaseNavigation'] = $this->buildNavigation($track, $releaseTracks);
+        }
 
         return view('public.track.show', $bindings);
     }
 
-    private function buildNavigation(Track $track): ?array
+    private function buildNavigation(Track $track, Collection $tracks): array
     {
-        $release = $track->navigationRelease();
-        if (!$release) return null;
-
-        $tracks = $release->releaseTracks()->with('track.artist')->orderBy('release_order')->get()->pluck('track');
         $position = $tracks->search(fn ($item) => $item->id == $track->id);
 
         return [
-            'Release' => $release,
             'Number' => $position + 1,
             'Total' => $tracks->count(),
             'Previous' => $tracks->get($position - 1),

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 
 use App\Domain\Track\Repo as RepoTrack;
 use App\Domain\Release\Repo as RepoRelease;
+use App\Domain\Release\TypeFilters;
 
 use App\Models\Track;
 
@@ -15,7 +16,8 @@ class CatalogueController extends Controller
 {
     public function __construct(
         private RepoTrack $repoTrack,
-        private RepoRelease $repoRelease
+        private RepoRelease $repoRelease,
+        private TypeFilters $typeFilters
     )
     {
 
@@ -23,11 +25,16 @@ class CatalogueController extends Controller
 
     public function releases()
     {
-        $releases = $this->repoRelease->releaseList();
+        $filters = $this->typeFilters->build(
+            $this->repoRelease->releaseList(),
+            request()->query('type'),
+            fn (array $query) => route('catalogue.releases', $query)
+        );
 
         $bindings = [];
 
-        $bindings['Releases'] = $releases;
+        $bindings['Releases'] = $this->typeFilters->activeReleases($filters);
+        $bindings['Filters'] = $filters;
 
         return view('public.catalogue.releases', $bindings);
     }
