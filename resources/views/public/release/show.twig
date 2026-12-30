@@ -85,6 +85,7 @@
                     <td>{{ item.release_order }}</td>
                     <td>
                         <a href="{{ route('track.show', {'trackUrl': item.track.url, 'artistUrl': item.track.artist.url}) }}">{{ item.track.name }}</a>
+                        {% include 'components/gfd/track-highlight-icon.twig' with {'Highlight': item.track.highlight} %}
                     </td>
                 </tr>
             {% endfor %}

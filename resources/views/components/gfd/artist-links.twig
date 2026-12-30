@@ -1,0 +1,38 @@
+{% set hasLinks = Artist.social_threads_id or Artist.social_bluesky_id or Artist.social_twitter_id
+    or Artist.store_spotify_link or Artist.store_soundcloud_link or Artist.store_youtube_link
+    or Artist.store_apple_link or Artist.store_amazon_link or Artist.store_bandcamp_link %}
+
+{% if hasLinks %}
+    <div class="p-4 mb-3 gfd-bg-artist rounded">
+        <h4>{{ Artist.name }}: links</h4>
+        <ul class="list-unstyled mb-0">
+            {% if Artist.store_spotify_link %}
+                <li><a href="{{ Artist.store_spotify_link }}" target="_blank" rel="noopener">Spotify</a></li>
+            {% endif %}
+            {% if Artist.store_soundcloud_link %}
+                <li><a href="{{ Artist.store_soundcloud_link }}" target="_blank" rel="noopener">SoundCloud</a></li>
+            {% endif %}
+            {% if Artist.store_youtube_link %}
+                <li><a href="{{ Artist.store_youtube_link }}" target="_blank" rel="noopener">YouTube Music</a></li>
+            {% endif %}
+            {% if Artist.store_apple_link %}
+                <li><a href="{{ Artist.store_apple_link }}" target="_blank" rel="noopener">Apple Music</a></li>
+            {% endif %}
+            {% if Artist.store_amazon_link %}
+                <li><a href="{{ Artist.store_amazon_link }}" target="_blank" rel="noopener">Amazon Music</a></li>
+            {% endif %}
+            {% if Artist.store_bandcamp_link %}
+                <li><a href="{{ Artist.store_bandcamp_link }}" target="_blank" rel="noopener">Bandcamp</a></li>
+            {% endif %}
+            {% if Artist.social_threads_id %}
+                <li><a href="https://threads.net/{{ Artist.social_threads_id }}" target="_blank" rel="noopener">Threads</a></li>
+            {% endif %}
+            {% if Artist.social_bluesky_id %}
+                <li><a href="https://bsky.app/profile/{{ Artist.social_bluesky_id }}" target="_blank" rel="noopener">Bluesky</a></li>
+            {% endif %}
+            {% if Artist.social_twitter_id %}
+                <li><a href="https://x.com/{{ Artist.social_twitter_id }}" target="_blank" rel="noopener">Twitter/X</a></li>
+            {% endif %}
+        </ul>
+    </div>
+{% endif %}

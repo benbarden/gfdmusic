@@ -37,6 +37,11 @@ body, footer, .navbar {
     text-transform: uppercase;
 }
 
+/* Sidebar boxes about one artist, to set them apart from the site-wide ones */
+.gfd-bg-artist {
+    background: #dfe6fa;
+}
+
 /* Release list */
 
 .gfd-release-artwork {

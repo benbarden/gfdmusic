@@ -30,6 +30,9 @@ Route::get('/catalogue/releases', [CatalogueController::class, 'releases'])->nam
 
 Route::get('/{artistUrl}/releases/{releaseUrl}', [ReleaseController::class, 'show'])->name('release.show');
 
+// The address had a typo until December 2026
+Route::permanentRedirect('/gfd/tracks/down-wiith-it', '/gfd/tracks/down-with-it');
+
 Route::get('/{artistUrl}/tracks/{trackUrl}', [TrackController::class, 'show'])->name('track.show');
 
 Route::get('/{artistUrl}', [ArtistProfileController::class, 'show'])->name('artist-profile.show');

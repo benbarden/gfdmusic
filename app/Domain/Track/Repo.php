@@ -19,6 +19,6 @@ class Repo
 
     public function trackList()
     {
-        return Track::orderBy('id', 'desc')->get();
+        return Track::with(['artist', 'releaseTracks.release.artist'])->orderBy('id', 'desc')->get();
     }
 }

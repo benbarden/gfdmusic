@@ -1,0 +1,13 @@
+<div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3">
+    {% for item in Releases %}
+        <div class="col">
+            <div class="position-relative">
+                <img src="{{ item.artwork_local_url }}" class="img-fluid rounded mb-2" width="800" height="800" loading="lazy" alt="Cover artwork for {{ item.name }}">
+                <div>
+                    <a href="{{ route('release.show', {'artistUrl': Artist.url, 'releaseUrl': item.url}) }}" class="stretched-link fw-bold">{{ item.name }}</a>
+                </div>
+                <div class="small text-muted">{{ item.type }}, {{ item.release_date|date('Y') }}</div>
+            </div>
+        </div>
+    {% endfor %}
+</div>

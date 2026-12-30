@@ -9,6 +9,8 @@ use App\Domain\Track\Repo as RepoTrack;
 
 use App\Domain\Stores\Spotify;
 
+use App\Models\Track;
+
 use Illuminate\Http\Request;
 
 class TrackController extends Controller
@@ -37,7 +39,25 @@ class TrackController extends Controller
         $bindings = [];
         $bindings['Track'] = $track;
         $bindings['SpotifyTrackId'] = $trackId;
+        $bindings['Navigation'] = $this->buildNavigation($track);
 
         return view('public.track.show', $bindings);
+    }
+
+    private function buildNavigation(Track $track): ?array
+    {
+        $release = $track->navigationRelease();
+        if (!$release) return null;
+
+        $tracks = $release->releaseTracks()->with('track.artist')->orderBy('release_order')->get()->pluck('track');
+        $position = $tracks->search(fn ($item) => $item->id == $track->id);
+
+        return [
+            'Release' => $release,
+            'Number' => $position + 1,
+            'Total' => $tracks->count(),
+            'Previous' => $tracks->get($position - 1),
+            'Next' => $tracks->get($position + 1),
+        ];
     }
 }

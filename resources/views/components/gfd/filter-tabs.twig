@@ -1,0 +1,7 @@
+<ul class="nav nav-pills mb-4">
+    {% for item in Filters %}
+        <li class="nav-item">
+            <a class="nav-link {{ item.Active ? 'active' }}" {% if item.Active %}aria-current="page"{% endif %} href="{{ item.Url }}">{{ item.Label }} ({{ item.Count }})</a>
+        </li>
+    {% endfor %}
+</ul>

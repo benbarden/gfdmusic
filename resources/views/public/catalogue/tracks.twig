@@ -19,26 +19,46 @@
         All tracks
     </h3>
 
-    <div class="row">
+    {% include 'components/gfd/filter-tabs.twig' %}
+
+    {% if Show == 'standouts' %}
+        <p>Not sure where to start? Try one of these.</p>
+    {% elseif Show == 'hidden-gems' %}
+        <p>Good tracks you may have missed.</p>
+    {% endif %}
+
+    <div>
         <table class="table">
             <thead>
                 <tr>
                     <th>Track</th>
                     <th>Artist</th>
+                    <th class="d-none d-lg-table-cell">Appears on</th>
                 </tr>
             </thead>
             <tbody>
                 {% for item in Tracks %}
+                    {% set release = item.mainRelease() %}
                     <tr>
                         <td>
-                            <a href="{{ route('track.show', {'trackUrl': item.url, 'artistUrl': item.artist.url}) }}">
-                                {{ item.name }}
-                            </a>
+                            <a href="{{ route('track.show', {'trackUrl': item.url, 'artistUrl': item.artist.url}) }}">{{ item.name }}</a>
+                            {% include 'components/gfd/track-highlight-icon.twig' with {'Highlight': item.highlight} %}
+                            {% if release %}
+                                {# Small screens don't have room for the third column #}
+                                <div class="small d-lg-none">
+                                    <a class="text-muted" href="{{ route('release.show', {'releaseUrl': release.url, 'artistUrl': release.artist.url}) }}">{{ release.name }}</a>
+                                </div>
+                            {% endif %}
                         </td>
                         <td>
                             <a href="{{ route('artist-profile.show', {'artistUrl': item.artist.url}) }}">
                                 {{ item.artist.name }}
                             </a>
+                        </td>
+                        <td class="d-none d-lg-table-cell">
+                            {% if release %}
+                                <a href="{{ route('release.show', {'releaseUrl': release.url, 'artistUrl': release.artist.url}) }}">{{ release.name }}</a>
+                            {% endif %}
                         </td>
                     </tr>
                 {% endfor %}
