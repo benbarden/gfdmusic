@@ -37,6 +37,7 @@ class ReleaseController extends Controller
         $bindings = [];
         $bindings['Release'] = $release;
         $bindings['SpotifyAlbumId'] = $albumId;
+        $bindings['SoundcloudLink'] = $release->soundcloudLink();
 
         return view('public.release.show', $bindings);
     }

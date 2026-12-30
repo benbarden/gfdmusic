@@ -78,10 +78,7 @@
     {% endif %}
 
     {% if Track.store_soundcloud_link %}
-        {# curl "https://soundcloud.com/oembed" -d 'format=json' -d 'url=https://soundcloud.com/gfdmusic/epic-journey' #}
-        <p>
-            <a href="{{ Track.store_soundcloud_link }}">Soundcloud</a>
-        </p>
+        {% include 'components/gfd/soundcloud-player.twig' with {'Name': Track.name, 'Link': Track.store_soundcloud_link, 'Height': 166} %}
     {% endif %}
 
 

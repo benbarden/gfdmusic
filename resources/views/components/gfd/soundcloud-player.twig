@@ -1,0 +1,7 @@
+{# The player accepts the normal page link, so there's no need to look up SoundCloud's own ID. #}
+<h2>SoundCloud</h2>
+<iframe title="SoundCloud player for {{ Name }}" width="100%" height="{{ Height }}" frameborder="no" scrolling="no" loading="lazy" allow="autoplay; encrypted-media"
+        src="https://w.soundcloud.com/player/?url={{ Link|url_encode }}&amp;show_artwork=true"></iframe>
+<p>
+    <a href="{{ Link }}">Open in SoundCloud</a>
+</p>

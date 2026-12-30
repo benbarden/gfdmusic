@@ -36,4 +36,20 @@ class Release extends Model
     {
         return $this->hasMany(ReleaseTrack::class, 'release_id', 'id');
     }
+
+    /**
+     * A single has the same SoundCloud page as its track, so the link is only stored on the track.
+     */
+    public function soundcloudLink(): ?string
+    {
+        if ($this->store_soundcloud_link) {
+            return $this->store_soundcloud_link;
+        }
+
+        if ($this->type == self::TYPE_SINGLE) {
+            return $this->releaseTracks->first()?->track?->store_soundcloud_link;
+        }
+
+        return null;
+    }
 }
