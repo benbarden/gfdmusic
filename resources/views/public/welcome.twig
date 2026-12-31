@@ -23,8 +23,11 @@
                     - experimental and videogame-style music
                 </li>
             </ul>
-            <p><a href="{{ route('about') }}">More about the artists</a></p>
-            <p class="mb-0"><a href="https://gfdmusic.substack.com/subscribe" target="_blank" rel="noopener" class="fw-bold">Get new releases by email</a> (via Substack)</p>
+            <p class="mb-0">
+                New here? Start with the
+                ⭐ <a href="{{ route('catalogue.tracks', {'show': 'standouts'}) }}" class="fw-bold">standout tracks</a>
+                or 💎 <a href="{{ route('catalogue.tracks', {'show': 'hidden-gems'}) }}" class="fw-bold">hidden gems</a>.
+            </p>
         </div>
     </div>
 {% endblock layout_welcome %}
